@@ -55,6 +55,8 @@
 .introButton:hover { background:var(--accent-bright); border-color:var(--accent-bright); transform:translateY(-2px); box-shadow:0 12px 32px color-mix(in srgb, var(--accent) 32%, transparent); }
 .introButtonIcon { font-size:18px; line-height:1; transition:transform .2s ease; }
 .introButton:hover .introButtonIcon { transform:translateX(3px); }
+.introGuideLink { margin-top:16px; color:var(--accent); font-family:var(--font-sans); font-size:13px; font-weight:600; text-decoration:underline; text-decoration-color:color-mix(in srgb, var(--accent) 45%, transparent); text-underline-offset:4px; transition:color .15s ease; }
+.introGuideLink:hover { color:var(--accent-bright); }
 .introMeta { margin-top:18px; font-family:var(--font-sans); font-size:10px; letter-spacing:1.4px; text-transform:uppercase; color:var(--text-muted); }
 
 /* Empty panel */

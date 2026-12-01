@@ -73,6 +73,7 @@ export default function Header({ view, onViewChange, onSearchResult }: Props) {
 
           <span className={styles.navDivider} aria-hidden="true" />
           <Link href="/about" className={styles.utilityLink}>About</Link>
+          <Link href={{ pathname: '/wine-guide' }} className={styles.guideCta}>Wine guide</Link>
 
           <SearchBar onResult={r => { onSearchResult(r); setMenuOpen(false) }} />
 
@@ -124,6 +125,7 @@ export default function Header({ view, onViewChange, onSearchResult }: Props) {
             ))}
             <div className={styles.mobileRule} />
             <Link href="/about" className={styles.mobilePageLink} onClick={() => setMenuOpen(false)}>About</Link>
+            <Link href={{ pathname: '/wine-guide' }} className={`${styles.mobilePageLink} ${styles.mobileGuideLink}`} onClick={() => setMenuOpen(false)}>Register for the new wine guide</Link>
             <Link href="/contact" className={styles.mobilePageLink} onClick={() => setMenuOpen(false)}>Contact</Link>
           </nav>
         </div>

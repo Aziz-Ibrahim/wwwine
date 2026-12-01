@@ -2,6 +2,7 @@
 
 import { useState, useCallback, useEffect, useRef } from 'react'
 import { useRouter } from 'next/navigation'
+import Link from 'next/link'
 import type { Route } from 'next'
 import type { WineRegion, WineCountry, CompareItem, AppView } from '@/types'
 import type { SearchResult } from '@/lib/search'
@@ -151,6 +152,9 @@ export default function AtlasClient({ regions, countries, allAppellations, initi
                   <span>Explore atlas</span>
                   <span className={styles.introButtonIcon} aria-hidden="true">&rarr;</span>
                 </button>
+                <Link href={{ pathname: '/wine-guide' }} className={styles.introGuideLink}>
+                  Register your interest in our upcoming wine guide
+                </Link>
                 <span className={styles.introMeta}>
                   {wineCatalogueCount.toLocaleString('en')} appellations & wine guides / {wineCatalogueCountryCount} countries
                 </span>
