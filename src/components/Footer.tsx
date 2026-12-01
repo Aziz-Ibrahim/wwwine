@@ -47,7 +47,7 @@ export default function Footer({ compactOnMobile = false }: FooterProps) {
             <span className={styles.groupTitle}>Explore</span>
             <Link href="/" className={styles.footerLink}>Wine atlas</Link>
             <Link href="/appellations" className={styles.footerLink}>Appellations</Link>
-            <Link href="/coming-soon?section=guides" className={styles.footerLink}>Wine guides</Link>
+            <Link href={{ pathname: '/wine-guide' }} className={styles.footerLink}>Wine guides</Link>
           </nav>
           <nav className={styles.linkGroup} aria-label="Company">
             <span className={styles.groupTitle}>Company</span>

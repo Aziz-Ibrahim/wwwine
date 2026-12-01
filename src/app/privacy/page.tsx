@@ -7,7 +7,7 @@ import styles from '../legal.module.css'
 export const metadata: Metadata = {
   alternates: { canonical: '/privacy' },
   title: 'Privacy Policy | wwwine',
-  description: 'How wwwine handles anonymous behavioural data, preference storage, and privacy rights.',
+  description: 'How wwwine handles anonymous guide interest, contact enquiries, behavioural data, and privacy rights.',
 }
 
 export default function PrivacyPage() {
@@ -22,7 +22,7 @@ export default function PrivacyPage() {
           wwwine collects anonymous behavioural data that is necessary for the atlas and wine-intent features to
           understand which wines, regions, searches, and tools people find useful.
         </p>
-        <p className={styles.updated}>Last updated: 15 September 2026</p>
+        <p className={styles.updated}>Last updated: 1 December 2026</p>
 
         <section className={styles.section}>
           <h2>Who We Are</h2>
@@ -41,6 +41,9 @@ export default function PrivacyPage() {
           <p>If you use the contact form, wwwine collects the name, email address, contact reason, and message that
             you choose to provide. This information is kept separately from anonymous behavioural events and is used
             only to review and respond to your enquiry.</p>
+          <p>The upcoming wine guide interest form does not ask for your name or contact details. It records only
+            the audience category and wine experience level you select, along with the submission time. These answers
+            are kept separately from contact enquiries and used to understand who the guide should serve.</p>
         </section>
 
         <section className={styles.section}>
@@ -79,6 +82,9 @@ export default function PrivacyPage() {
           <p>Contact messages are accessible only through the private administration dashboard and are retained only
             for as long as reasonably necessary to handle the enquiry, maintain an appropriate correspondence record,
             or meet legal obligations.</p>
+          <p>Anonymous wine guide interest answers are visible only to site administrators and are retained while the
+            guide is being developed. They will be deleted or reduced to aggregate counts when they are no longer
+            needed for that work.</p>
         </section>
 
         <section className={styles.section}>

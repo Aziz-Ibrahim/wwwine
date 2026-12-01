@@ -37,6 +37,13 @@ interface ContactMessage {
   read_at: string | null
 }
 
+interface GuideInterest {
+  id: string
+  created_at: string
+  audience: string
+  experience: string
+}
+
 const EMPTY_SUMMARY: IntentSummary = {
   period_hours: 24,
   total_events: 0,
@@ -107,8 +114,9 @@ export default function IntelligencePage() {
   const [loading, setLoading] = useState(false)
   const [error,   setError]   = useState('')
   const [authed,  setAuthed]  = useState(false)
-  const [tab, setTab] = useState<'analytics' | 'messages'>('analytics')
+  const [tab, setTab] = useState<'analytics' | 'messages' | 'guide'>('analytics')
   const [messages, setMessages] = useState<ContactMessage[]>([])
+  const [guideInterest, setGuideInterest] = useState<GuideInterest[]>([])
 
   async function load() {
     setLoading(true)
@@ -126,6 +134,11 @@ export default function IntelligencePage() {
       if (contactRes.ok) {
         const contactData = await contactRes.json()
         setMessages(Array.isArray(contactData.messages) ? contactData.messages : [])
+      }
+      const guideRes = await fetch('/api/guide-interest', { headers: { Authorization: `Bearer ${secret}` } })
+      if (guideRes.ok) {
+        const guideData = await guideRes.json()
+        setGuideInterest(Array.isArray(guideData.registrations) ? guideData.registrations : [])
       }
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to load - try again')
@@ -206,6 +219,7 @@ export default function IntelligencePage() {
       <nav className={styles.tabs} aria-label="Dashboard sections">
         <button className={`${styles.tab} ${tab === 'analytics' ? styles.tabActive : ''}`} onClick={() => setTab('analytics')}>Analytics</button>
         <button className={`${styles.tab} ${tab === 'messages' ? styles.tabActive : ''}`} onClick={() => setTab('messages')}>Messages {unread > 0 && <span className={styles.badge}>{unread}</span>}</button>
+        <button className={`${styles.tab} ${tab === 'guide' ? styles.tabActive : ''}`} onClick={() => setTab('guide')}>Wine guide interest {guideInterest.length > 0 && <span className={styles.badge}>{guideInterest.length}</span>}</button>
       </nav>
 
       {data && tab === 'analytics' && (
@@ -353,6 +367,26 @@ export default function IntelligencePage() {
               </article>
             ))}
             {messages.length === 0 && <p className={styles.emptyMessages}>No contact messages yet.</p>}
+          </div>
+        </main>
+      )}
+
+      {tab === 'guide' && (
+        <main className={styles.messages}>
+          <div className={styles.messagesHead}>
+            <div><h2>Wine guide interest</h2><p>{guideInterest.length} anonymous registrations · up to 500 most recent</p></div>
+          </div>
+          <div className={styles.messageList}>
+            {guideInterest.map(registration => (
+              <article key={registration.id} className={styles.message}>
+                <div className={styles.messageMeta}>
+                  <span className={styles.reason}>{registration.audience}</span>
+                  <time dateTime={registration.created_at}>{new Date(registration.created_at).toLocaleString()}</time>
+                </div>
+                <p className={styles.messageBody}>Wine experience: {registration.experience}</p>
+              </article>
+            ))}
+            {guideInterest.length === 0 && <p className={styles.emptyMessages}>No guide interest registrations yet.</p>}
           </div>
         </main>
       )}

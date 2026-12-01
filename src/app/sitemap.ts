@@ -17,6 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${baseUrl}/about`,              changeFrequency: 'yearly',  priority: 0.6 },
     { url: `${baseUrl}/for-wine-businesses`, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${baseUrl}/contact`,            changeFrequency: 'yearly',  priority: 0.5 },
+    { url: `${baseUrl}/wine-guide`,         changeFrequency: 'monthly', priority: 0.6 },
     { url: `${baseUrl}/privacy`,            changeFrequency: 'yearly',  priority: 0.3 },
     { url: `${baseUrl}/terms`,              changeFrequency: 'yearly',  priority: 0.3 },
     ...appellationRoutes,
