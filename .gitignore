@@ -44,7 +44,7 @@ seo-audit-2026-10.md
 
 # Database
 *.sql
-!supabase/*.sql
+supabase/*.sql
 
 # Windows / OneDrive
 *.lnk
