@@ -68,7 +68,7 @@ export default function Footer({ compactOnMobile = false }: FooterProps) {
         <span className={styles.copyrightLine}>
           <span className={styles.copyright}>© {new Date().getFullYear()} World Wide Wine</span>
           <span className={styles.copyrightDivider} aria-hidden="true">/</span>
-          <span className={styles.version}>v6.5.312</span>
+          <span className={styles.version}>v6.5.314</span>
         </span>
         <nav className={styles.compactLinks} aria-label="Footer navigation">
           <Link href="/about" className={styles.footerLink}>About</Link>

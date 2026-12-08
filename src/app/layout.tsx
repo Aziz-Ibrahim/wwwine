@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from 'next'
-// @ts-expect-error CSS side-effect imports are handled by Next.js.
 import './globals.css'
 import { ThemeProvider }   from '@/components/ThemeProvider'
 import PrivacyPreferences  from '@/components/PrivacyPreferences'
