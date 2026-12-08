@@ -14,6 +14,8 @@
 import { useState, useEffect } from 'react'
 import styles from './intelligence.module.css'
 
+export const dynamic = 'force-dynamic'
+
 interface IntentSummary {
   period_hours:     number
   total_events:     number

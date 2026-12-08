@@ -8,6 +8,18 @@ export const metadata: Metadata = {
   alternates: { canonical: '/about' },
   title: 'About | wwwine',
   description: 'The story and purpose behind the World Wide Wine interactive atlas.',
+  openGraph: {
+    title: 'About | wwwine',
+    description: 'The story and purpose behind the World Wide Wine interactive atlas.',
+    type: 'website',
+    images: [{ url: '/wwwine-logo.png', width: 1200, height: 630, alt: 'About World Wide Wine' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'About | wwwine',
+    description: 'The story and purpose behind the World Wide Wine interactive atlas.',
+    images: ['/wwwine-logo.png'],
+  },
 }
 
 export default function AboutPage() {

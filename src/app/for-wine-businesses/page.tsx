@@ -10,6 +10,18 @@ export const metadata: Metadata = {
   title: 'For Wine Businesses | wwwine',
   description: 'A £350 paid pilot: a branded, hosted food-pairing page recommending 20–30 wines from your range, with buying links and one revision.',
   alternates: { canonical: '/for-wine-businesses' },
+  openGraph: {
+    title: 'For Wine Businesses | wwwine',
+    description: 'A £350 paid pilot: a branded, hosted food-pairing page recommending 20–30 wines from your range, with buying links and one revision.',
+    type: 'website',
+    images: [{ url: '/wwwine-logo.png', width: 1200, height: 630, alt: 'For Wine Businesses' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'For Wine Businesses | wwwine',
+    description: 'A £350 paid pilot: a branded, hosted food-pairing page recommending 20–30 wines from your range, with buying links and one revision.',
+    images: ['/wwwine-logo.png'],
+  },
 }
 
 export default function WineBusinessesPage() {

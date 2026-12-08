@@ -8,6 +8,18 @@ export const metadata: Metadata = {
   alternates: { canonical: '/privacy' },
   title: 'Privacy Policy | wwwine',
   description: 'How wwwine handles anonymous guide interest, contact enquiries, behavioural data, and privacy rights.',
+  openGraph: {
+    title: 'Privacy Policy | wwwine',
+    description: 'How wwwine handles anonymous guide interest, contact enquiries, behavioural data, and privacy rights.',
+    type: 'website',
+    images: [{ url: '/wwwine-logo.png', width: 1200, height: 630, alt: 'Privacy Policy' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Privacy Policy | wwwine',
+    description: 'How wwwine handles anonymous guide interest, contact enquiries, behavioural data, and privacy rights.',
+    images: ['/wwwine-logo.png'],
+  },
 }
 
 export default function PrivacyPage() {

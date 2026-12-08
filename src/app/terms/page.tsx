@@ -8,6 +8,18 @@ export const metadata: Metadata = {
   alternates: { canonical: '/terms' },
   title: 'Terms of Use | wwwine',
   description: 'The terms that govern use of wwwine, the World Wide Wine atlas.',
+  openGraph: {
+    title: 'Terms of Use | wwwine',
+    description: 'The terms that govern use of wwwine, the World Wide Wine atlas.',
+    type: 'website',
+    images: [{ url: '/wwwine-logo.png', width: 1200, height: 630, alt: 'Terms of Use' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Terms of Use | wwwine',
+    description: 'The terms that govern use of wwwine, the World Wide Wine atlas.',
+    images: ['/wwwine-logo.png'],
+  },
 }
 
 export default function TermsPage() {

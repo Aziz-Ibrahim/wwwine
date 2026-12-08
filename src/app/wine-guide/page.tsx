@@ -8,6 +8,19 @@ export const metadata: Metadata = {
   alternates: { canonical: '/wine-guide' },
   title: 'The New Wine Guide | wwwine',
   description: 'Register your interest in the upcoming World Wide Wine guide and hear when it is ready.',
+  robots: { index: false, follow: true },
+  openGraph: {
+    title: 'The New Wine Guide | wwwine',
+    description: 'Register your interest in the upcoming World Wide Wine guide and hear when it is ready.',
+    type: 'website',
+    images: [{ url: '/wwwine-logo.png', width: 1200, height: 630, alt: 'World Wide Wine Guide' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'The New Wine Guide | wwwine',
+    description: 'Register your interest in the upcoming World Wide Wine guide and hear when it is ready.',
+    images: ['/wwwine-logo.png'],
+  },
 }
 
 export default function WineGuidePage() {

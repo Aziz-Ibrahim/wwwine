@@ -8,6 +8,18 @@ export const metadata: Metadata = {
   alternates: { canonical: '/contact' },
   title: 'Contact | wwwine',
   description: 'Get in touch with World Wide Wine.',
+  openGraph: {
+    title: 'Contact | wwwine',
+    description: 'Get in touch with World Wide Wine.',
+    type: 'website',
+    images: [{ url: '/wwwine-logo.png', width: 1200, height: 630, alt: 'Contact World Wide Wine' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Contact | wwwine',
+    description: 'Get in touch with World Wide Wine.',
+    images: ['/wwwine-logo.png'],
+  },
 }
 
 export default function ContactPage() {

@@ -4,7 +4,23 @@ import Footer from '@/components/Footer'
 import LegalHeader from '@/components/LegalHeader'
 import styles from '../info.module.css'
 
-export const metadata: Metadata = { title: 'Coming Soon | wwwine', robots: { index: false, follow: true } }
+export const metadata: Metadata = {
+  title: 'Coming Soon | wwwine',
+  description: 'This section is under development. Explore the wine atlas and appellations in the meantime.',
+  robots: { index: false, follow: true },
+  openGraph: {
+    title: 'Coming Soon | wwwine',
+    description: 'This section is under development. Explore the wine atlas and appellations in the meantime.',
+    type: 'website',
+    images: [{ url: '/wwwine-logo.png', width: 1200, height: 630, alt: 'Coming Soon' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Coming Soon | wwwine',
+    description: 'This section is under development. Explore the wine atlas and appellations in the meantime.',
+    images: ['/wwwine-logo.png'],
+  },
+}
 
 const labels: Record<string, string> = { guides: 'Wine guides', journal: 'The journal', cellar: 'My cellar' }
 
