@@ -16,9 +16,9 @@
 .wineChoice { padding:9px 12px; border:1px solid var(--border); color:var(--text-secondary); background:var(--bg-surface); font-family:var(--font-serif); font-size:16px; text-decoration:none; }
 .wineChoice:hover, .wineChoiceSelected { border-color:var(--gold); color:var(--gold-bright); background:var(--gold-dim); }
 .wineChoice:focus-visible { outline:2px solid var(--gold); outline-offset:3px; }
-.wineImageWrap { width:100%; margin:0; border:1px solid var(--border); background:#fff; }
+.wineImageWrap { width:100%; margin:0; border:1px solid var(--border); background:transparent; }
 .wineImageCanvas { position:relative; width:100%; aspect-ratio:1; }
-.wineImage { object-fit:cover; }
+.wineImage { object-fit:contain; }
 .wineImageCaption { display:flex; justify-content:space-between; align-items:baseline; gap:12px; padding:12px 14px; border-top:1px solid var(--border); background:var(--bg-surface); color:var(--text-primary); }
 .wineImageCaption span { font-family:var(--font-display); font-size:9px; letter-spacing:1.4px; text-transform:uppercase; color:var(--text-muted); }
 .wineImageCaption strong { font-family:var(--font-serif); font-size:16px; font-weight:600; text-align:right; }
@@ -63,6 +63,7 @@
 .scale { flex:1 1 180px; }
 .scaleHead { display:flex; justify-content:space-between; gap:10px; margin-bottom:6px; font-family:var(--font-display); font-size:10px; letter-spacing:1.2px; text-transform:uppercase; color:var(--text-muted); }
 .scaleDescriptor { margin-left:5px; color:var(--text-secondary); font-family:var(--font-serif); font-size:12px; font-style:italic; letter-spacing:0; text-transform:none; }
+.colourSwatch { display:inline-block; width:10px; height:10px; border-radius:2px; margin-left:8px; vertical-align:middle; border:1px solid var(--border); flex-shrink:0; }
 .track { height:5px; background:var(--bg-surface2); }
 .fill  { height:100%; background:linear-gradient(90deg, var(--wine), var(--gold)); }
 
@@ -128,3 +129,64 @@
   .wineImageWrap { width:min(100%, 360px); }
   .sensoryNote { grid-template-columns:68px minmax(0,1fr); gap:12px; }
 }
+
+/* Radial tasting profile */
+.visuallyHidden { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+.radialTastingSection { padding:28px 0 34px; border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
+.radialContainer { position:relative; width:min(100%, 760px); aspect-ratio:1.7; min-height:0; margin:0 auto; isolation:isolate; }
+.radialSvg { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:0; overflow:visible; }
+.radialConnection { transition:opacity 0.4s ease; }
+.radialCenter { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); z-index:1; display:flex; flex-direction:column; align-items:center; gap:10px; }
+.radialGlassWrap { position:relative; width:clamp(150px, 22vw, 205px); aspect-ratio:1; overflow:visible; border-radius:0; border:0; box-shadow:none; background:transparent; }
+.radialGlassImage { object-fit:contain; width:100%; height:100%; background:transparent; }
+.radialGlassLabel { display:flex; flex-direction:column; align-items:center; gap:3px; text-align:center; max-width:240px; padding:7px 13px; border:1px solid var(--border); border-radius:30px; background:var(--bg-surface); box-shadow:0 5px 18px rgba(30,20,12,.08); }
+.radialGlassLabelText { font-family:var(--font-display); font-size:8px; letter-spacing:1.4px; text-transform:uppercase; color:var(--text-muted); }
+.radialGlassLabelValue { font-family:var(--font-serif); font-size:13px; font-weight:600; color:var(--text-primary); }
+.radialScales { position:absolute; inset:0; z-index:2; pointer-events:none; }
+.radialScaleCard { position:absolute; top:var(--scale-y); left:var(--scale-x); transform:translate(-50%,-50%); pointer-events:auto; width:clamp(112px, 20%, 168px); padding:11px 13px 12px; border:1px solid var(--border); border-radius:10px; background:var(--bg-surface); box-shadow:0 8px 24px rgba(30,20,12,.08); animation:radialScaleIn .45s ease-out both; }
+.radialScaleCard:nth-child(1) { animation-delay:.05s; }
+.radialScaleCard:nth-child(2) { animation-delay:.1s; }
+.radialScaleCard:nth-child(3) { animation-delay:.15s; }
+.radialScaleCard:nth-child(4) { animation-delay:.2s; }
+.radialScaleCard:nth-child(5) { animation-delay:.25s; }
+@keyframes radialScaleIn { from { opacity:0; translate:0 7px; } to { opacity:1; translate:0 0; } }
+.radialScaleHead { display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:7px; }
+.radialScaleLabel { font-family:var(--font-display); font-size:9px; letter-spacing:1.15px; text-transform:uppercase; color:var(--text-muted); display:flex; flex-direction:column; gap:2px; }
+.radialScaleDescriptor { font-family:var(--font-serif); font-size:12px; font-style:italic; letter-spacing:0; text-transform:none; color:var(--text-secondary); font-weight:400; }
+.radialScaleValue { font-family:var(--font-display); font-size:10px; letter-spacing:.8px; color:var(--text-primary); font-weight:600; white-space:nowrap; }
+.radialScaleTrack { height:5px; background:var(--bg-surface2); border-radius:5px; overflow:hidden; }
+.radialScaleFill { height:100%; border-radius:5px; transition:width .8s ease-out; }
+.radialScaleCard[style*='--align: start'] .radialScaleLabel { align-items:flex-start; text-align:left; }
+.radialScaleCard[style*='--align: end'] .radialScaleLabel { align-items:flex-end; text-align:right; }
+.radialScaleCard[style*='--align: center'] .radialScaleLabel { align-items:center; text-align:center; }
+.inlineTastingSection { padding:28px 0; border-top:1px solid var(--border); }
+.inlineTastingSection > h2 { font-family:var(--font-display); font-size:14px; letter-spacing:1.6px; text-transform:uppercase; color:var(--text-primary); margin-bottom:20px; }
+.inlineTastingGrid { display:grid; grid-template-columns:minmax(0, 260px) minmax(0, 1fr); gap:28px; align-items:center; max-width:720px; margin:0 auto; }
+.inlineGlassWrap { position:relative; width:100%; aspect-ratio:1; margin:0 auto; max-width:240px; overflow:hidden; border-radius:50%; border:4px solid var(--bg-surface); box-shadow:0 0 0 1px var(--border), 0 12px 32px rgba(30,20,12,.12); }
+.inlineGlassImage { object-fit:contain; width:100%; height:100%; background:transparent; }
+.inlineGlassCaption { display:flex; flex-direction:column; align-items:center; gap:3px; margin:14px auto 0; text-align:center; }
+.inlineGlassCaption span { font-family:var(--font-display); font-size:8px; letter-spacing:1.4px; text-transform:uppercase; color:var(--text-muted); }
+.inlineGlassCaption strong { font-family:var(--font-serif); font-size:15px; font-weight:600; color:var(--text-primary); }
+.inlineScalesColumn { display:flex; flex-direction:column; gap:13px; }
+.scale { flex:1 1 180px; }
+.scaleHead { display:flex; justify-content:space-between; gap:10px; margin-bottom:6px; font-family:var(--font-display); font-size:10px; letter-spacing:1.2px; text-transform:uppercase; color:var(--text-muted); }
+.scaleDescriptor { margin-left:5px; color:var(--text-secondary); font-family:var(--font-serif); font-size:12px; font-style:italic; letter-spacing:0; text-transform:none; }
+.colourSwatch { display:none; }
+.track { height:5px; background:var(--bg-surface2); border-radius:5px; overflow:hidden; }
+.fill { height:100%; border-radius:5px; }
+@media (max-width: 900px) {
+  .radialContainer { width:100%; min-height:0; aspect-ratio:1.45; }
+  .radialScaleCard { width:clamp(112px, 21%, 150px); padding:8px 9px; }
+}
+@media (max-width: 700px) {
+  .radialContainer { width:100%; aspect-ratio:1.15; min-height:0; }
+  .radialGlassWrap { width:clamp(108px, 30vw, 156px); }
+  .radialGlassLabel { max-width:160px; padding:5px 9px; }
+  .radialGlassLabelValue { font-size:11px; }
+  .radialScaleCard { width:clamp(96px, 29%, 142px); padding:7px 8px; border-radius:8px; }
+  .radialScaleHead { gap:4px; margin-bottom:5px; }
+  .radialScaleLabel { font-size:8px; letter-spacing:.8px; }
+  .radialScaleDescriptor { font-size:11px; }
+  .radialScaleValue { font-size:9px; }
+}
+@media (prefers-reduced-motion: reduce) { .radialScaleCard { animation:none; } }

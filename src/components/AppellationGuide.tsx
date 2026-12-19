@@ -7,6 +7,7 @@ import Image from 'next/image'
 import type { Route } from 'next'
 import type { AppellationWithRegion } from '@/lib/data'
 import styles from '@/app/appellations/appellations.module.css'
+import RadialTastingProfile from './RadialTastingProfile'
 
 interface Props {
   app: AppellationWithRegion
@@ -52,8 +53,32 @@ const appearanceByImage: Record<string, string> = {
   'sparkling-pale-pink.png': 'Pale pink with fine bubbles',
 }
 
+// Hex colours matching each wine colour image for use in tasting profile visualisation
+const wineColourByImage: Record<string, string> = {
+  'lemon-green.png': '#d4e4a3',
+  'lemon.png': '#f5e6a0',
+  'gold.png': '#e8b84d',
+  'amber.png': '#c97b2d',
+  'copper-orange.png': '#d48a4a',
+  'pale-pink.png': '#f2c8cc',
+  'salmon.png': '#e89a8a',
+  'deep-pink.png': '#d46a8c',
+  'purple.png': '#4a2c5a',
+  'ruby.png': '#9b2a3a',
+  'garnet.png': '#7b3a3a',
+  'tawny.png': '#a67c52',
+  'sparkling-lemon-green.png': '#d4e4a3',
+  'sparkling-lemon.png': '#f5e6a0',
+  'sparkling-gold.png': '#e8b84d',
+  'sparkling-pale-pink.png': '#f2c8cc',
+}
+
 function getAppearance(image: string) {
   return appearanceByImage[image.split('/').pop() ?? ''] ?? 'Typical wine colour'
+}
+
+function getWineColour(image: string): string {
+  return wineColourByImage[image.split('/').pop() ?? ''] ?? '#8b5a3c'
 }
 
 function listNotes(notes: string[]) {
@@ -77,6 +102,7 @@ export default function AppellationGuide({
   }, [app.id, app.country, app.regionName, app.name, app.tastingProfile.style])
 
   const appearance = getAppearance(app.image)
+  const wineColour = getWineColour(app.image)
   const Heading = headingLevel === 1 ? 'h1' : 'h2'
   const noseNotes = [...app.tastingProfile.fruits.slice(0, 3), ...app.tastingProfile.secondaryNotes.slice(0, 2)]
   const palate = [
@@ -161,23 +187,7 @@ export default function AppellationGuide({
             </dl>
           </section>
 
-          <section className={styles.section}>
-            <h2>Tasting Profile</h2>
-            <div className={styles.scaleGrid}>
-              {Object.entries(scaleLabels).map(([key, label]) => {
-                const value = app.tastingProfile[key as keyof typeof scaleLabels]
-                return (
-                  <div key={key} className={styles.scale}>
-                    <div className={styles.scaleHead}>
-                      <span>{label} <span className={styles.scaleDescriptor}>{scaleDescriptors[key as keyof typeof scaleDescriptors][value - 1]}</span></span>
-                      <span>{value}/5</span>
-                    </div>
-                    <div className={styles.track}><div className={styles.fill} style={{ width: `${((value - 1) / 4) * 100}%` }} /></div>
-                  </div>
-                )
-              })}
-            </div>
-          </section>
+          <RadialTastingProfile app={app} wineColour={wineColour} appearance={appearance} embedded={embedded} />
 
           <section className={styles.section}>
             <h2>Grapes</h2>
