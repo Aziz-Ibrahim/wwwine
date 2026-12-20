@@ -6,7 +6,7 @@ import WineRegionBrowser from '@/components/WineRegionBrowser'
 import { getWineBrowseEntries } from '@/lib/wine-register'
 import styles from './appellations.module.css'
 
-const baseUrl = 'https://wwwine.co.uk'
+const baseUrl = 'https://www.wwwine.co.uk'
 
 export const metadata: Metadata = {
   title: 'Wine Regions & Appellations | wwwine',

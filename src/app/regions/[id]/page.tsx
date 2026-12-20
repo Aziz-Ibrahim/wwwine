@@ -7,7 +7,7 @@ import { wineRegister, getRegisteredRegionGuides, consolidatedRegions } from '@/
 import styles from '@/app/appellations/appellations.module.css'
 import regionOverviews from '@/data/region-overviews.json'
 
-const baseUrl = 'https://wwwine.co.uk'
+const baseUrl = 'https://www.wwwine.co.uk'
 
 interface RegionOverview {
   description: string

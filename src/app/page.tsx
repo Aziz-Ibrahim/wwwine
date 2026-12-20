@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 
 const views: AppView[] = ['map', 'compare', 'food', 'match']
 
-const baseUrl = 'https://wwwine.co.uk'
+const baseUrl = 'https://www.wwwine.co.uk'
 
 function jsonLdHome() {
   const countries = buildCountries()

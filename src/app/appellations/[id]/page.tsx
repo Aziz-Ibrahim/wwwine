@@ -7,7 +7,7 @@ import { getAllAppellationDetails, getAppellationById } from '@/lib/data'
 import { wineRegister, getRegisteredRegionGuides } from '@/lib/wine-register'
 import styles from '../appellations.module.css'
 
-const baseUrl = 'https://wwwine.co.uk'
+const baseUrl = 'https://www.wwwine.co.uk'
 
 type Props = { params: { id: string } }
 

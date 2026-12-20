@@ -5,7 +5,7 @@ const { getAllAppellationDetails } = require('../src/lib/data.ts')
 const { wineRegister, consolidatedRegions, getWineBrowseEntries } = require('../src/lib/wine-register.ts')
 const sitemap = require('../src/app/sitemap.ts').default()
 const robots = require('../src/app/robots.ts').default()
-const origin = 'https://wwwine.co.uk'
+const origin = 'https://www.wwwine.co.uk'
 const urls = new Set(sitemap.map(entry => entry.url))
 assert.equal(urls.size, sitemap.length, 'Duplicate sitemap URLs')
 assert.equal(robots.sitemap, `${origin}/sitemap.xml`)

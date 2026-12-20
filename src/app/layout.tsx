@@ -4,7 +4,7 @@ import { ThemeProvider }   from '@/components/ThemeProvider'
 import PrivacyPreferences  from '@/components/PrivacyPreferences'
 import FontLoader from '@/components/FontLoader'
 
-const baseUrl = 'https://wwwine.co.uk'
+const baseUrl = 'https://www.wwwine.co.uk'
 
 export const metadata: Metadata = {
   metadataBase: new URL(baseUrl),

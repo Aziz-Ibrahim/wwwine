@@ -3,7 +3,7 @@ import { getAllAppellationDetails } from '@/lib/data'
 import { wineRegister } from '@/lib/wine-register'
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = 'https://wwwine.co.uk'
+  const baseUrl = 'https://www.wwwine.co.uk'
 
   const appellationRoutes = getAllAppellationDetails().map(app => ({
     url: `${baseUrl}/appellations/${app.id}`,
