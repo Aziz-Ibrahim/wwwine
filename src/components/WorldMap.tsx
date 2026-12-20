@@ -151,9 +151,7 @@ export default function WorldMap({ regions, countries, selectedRegionId, onSelec
       {/* ── TOP BAR: breadcrumb + hint in one row ── */}
       <div className={styles.topBar}>
         <div className={styles.breadcrumb}>
-          {level === 'world' ? (
-            <span className={styles.crumbInactive}>World Atlas</span>
-          ) : (
+          {level === 'world' ? null : (
             <>
               <button className={styles.backBtn} onClick={goBack}>← World</button>
               <span className={styles.crumbSep}>›</span>
@@ -161,11 +159,7 @@ export default function WorldMap({ regions, countries, selectedRegionId, onSelec
             </>
           )}
         </div>
-        <div className={styles.hint}>
-          {level === 'world'
-            ? 'Tap a country pin to explore'
-            : 'Tap a region to explore its wines'}
-        </div>
+        {level === 'country' && <div className={styles.hint}>Tap a region to explore its wines</div>}
       </div>
 
       {/* ── HTML TOOLTIP — shown on hover/tap, never in SVG ── */}
@@ -341,7 +335,7 @@ export default function WorldMap({ regions, countries, selectedRegionId, onSelec
 
       {/* ── FOOTER ── */}
       <div className={styles.footer}>
-        {level === 'world' && <>{countries.length} mapped countries{' · '}<Link href="/appellations">Browse all regions & appellations</Link></>}
+        {level === 'world' && <Link href="/appellations">Browse all regions & appellations</Link>}
         {level === 'country' && activeCountry && <>
           {countryRegions.length + registeredMapRegions.length} mapped regions in {activeCountry.name}{' · '}
           <Link href={`/appellations?country=${activeCountry.code}`}>Browse all regions</Link>

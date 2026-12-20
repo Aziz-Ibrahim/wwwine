@@ -4884,7 +4884,14 @@
     "color": "#7B1E24",
     "vintage": "c. 1890 CE",
     "description": "Coonawarra's narrow terra rossa strip over limestone is known for structured Cabernet Sauvignon and a range of cool-climate wines, including Chardonnay.",
-    "mythology": [],
+    "mythology": [
+      {
+        "name": "Parra-Wirra spirit",
+        "culture": "Kaurna (Aboriginal)",
+        "role": "Nature spirits of the valley",
+        "note": "The Kaurna people inhabited the Barossa Valley for thousands of years. 'Barossa' may derive from Borossa, a Silesian place name brought by German settlers in 1842."
+      }
+    ],
     "appellations": [
       {
         "id": "coonawarra-chardonnay",
@@ -11601,7 +11608,14 @@
     "color": "#8B2942",
     "vintage": "",
     "description": "On the east coast of New Zealand's North Island, Hawke's Bay produces structured reds and textured whites. Syrah, Merlot-Cabernet Sauvignon blends and Chardonnay offer distinct expressions of a region whose vineyard sites range from gravel terraces to coastal and hillside locations.",
-    "mythology": [],
+    "mythology": [
+      {
+        "name": "Maui",
+        "culture": "Māori",
+        "role": "Demigod who fished up the North Island",
+        "note": "Marlborough was part of the South Island — Te Waka o Maui — in Māori tradition, the canoe from which Maui fished."
+      }
+    ],
     "appellations": [
       {
         "id": "hawkes-bay-syrah",

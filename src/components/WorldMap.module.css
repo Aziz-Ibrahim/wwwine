@@ -1,14 +1,106 @@
-.globeViewport { position:absolute; inset:0; cursor:grab; touch-action:none; user-select:none; -webkit-user-select:none; }
-.globeViewport:active { cursor:grabbing; }
-.globeViewport .rsm-marker, .globeViewport .rsm-marker * { cursor:pointer !important; }
-.globeHint { position:absolute; z-index:5; right:16px; bottom:15px; color:var(--text-muted); font:italic 12px var(--font-serif); pointer-events:none; }
+.wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg-page);
+}
+
+.atmosphere {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 40%, rgba(100, 50, 20, 0.12), transparent 70%);
+}
+
+.globeViewport {
+  position: absolute;
+  inset: 0;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.globeViewport:active { cursor: grabbing; }
+.globeViewport .rsm-marker, .globeViewport .rsm-marker * { cursor: pointer !important; }
+
+.topBar {
+  position: absolute;
+  z-index: 10;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px;
+  pointer-events: none;
+}
+.breadcrumb { pointer-events: none; }
+.backBtn {
+  min-height: 38px;
+  padding: 7px 13px;
+  border: 1px solid var(--border-gold);
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--bg-page) 90%, transparent);
+  color: var(--gold);
+  font: 600 11px var(--font-display);
+  letter-spacing: 1px;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.backBtn:hover { border-color: var(--gold); color: var(--text-primary); }
+.crumbSep, .crumbActive { display: none; }
+.hint { display: none; }
+
+.tooltip {
+  position: absolute;
+  z-index: 20;
+  bottom: 52px;
+  left: 50%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: calc(100% - 32px);
+  padding: 8px 14px;
+  transform: translateX(-50%);
+  border: 1px solid var(--border-gold);
+  border-radius: 3px;
+  background: var(--bg-surface);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+  white-space: nowrap;
+}
+.tooltipName { color: var(--text-primary); font: 700 14px var(--font-display); }
+.tooltipMeta { color: var(--gold); font: italic 12px var(--font-serif); }
+
+.footer {
+  position: absolute;
+  z-index: 5;
+  right: 12px;
+  bottom: 12px;
+  left: 12px;
+  color: var(--text-muted);
+  font: 10px var(--font-display);
+  letter-spacing: 1.2px;
+  text-align: center;
+  pointer-events: none;
+}
+.footer a { color: var(--gold); pointer-events: auto; text-underline-offset: 3px; }
+
+.globeHint {
+  position: absolute;
+  z-index: 5;
+  right: 16px;
+  bottom: 15px;
+  color: var(--text-muted);
+  font: italic 12px var(--font-serif);
+  pointer-events: none;
+}
 
 @media (max-width: 600px) {
-  .globeHint { right:10px; bottom:12px; font-size:10px; }
-  .footer {
-    bottom: 100px;
-    left: 10px;
-    right: 10px;
-    text-align: center;
-  }
+  .topBar { padding: 8px; }
+  .footer { bottom: 10px; font-size: 9px; }
+  .tooltip { bottom: 40px; flex-direction: column; gap: 3px; }
+  .globeHint { right: 10px; bottom: 12px; font-size: 10px; }
 }
