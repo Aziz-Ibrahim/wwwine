@@ -1,13 +1,14 @@
 'use client'
 
-import { useState, useCallback, useMemo } from 'react'
+import { useState, useCallback, useMemo, useRef } from 'react'
 import Link from 'next/link'
 import type { Route } from 'next'
 import { useRouter } from 'next/navigation'
 import { wineRegister, type RegisteredWineRegion } from '@/lib/wine-register'
 import { normalizeWineName } from '@/lib/wine-names'
-import { ComposableMap, Geographies, Geography, Marker, ZoomableGroup } from 'react-simple-maps'
+import { ComposableMap, Geographies, Geography, Marker } from 'react-simple-maps'
 import type { WineRegion, WineCountry } from '@/types'
+import { geoRotation } from 'd3-geo'
 import styles from './WorldMap.module.css'
 
 const GEO_URL = 'https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json'
@@ -54,11 +55,19 @@ export default function WorldMap({ regions, countries, selectedRegionId, onSelec
   const router = useRouter()
   const [level, setLevel]                   = useState<'world' | 'country'>('world')
   const [activeCountry, setActiveCountry]   = useState<WineCountry | null>(null)
-  const [zoom, setZoom]                     = useState(1)
-  const [center, setCenter]                 = useState<[number, number]>([10, 15])
+  const [rotation, setRotation]             = useState<[number, number, number]>([-10, -15, 0])
+  const [globeScale, setGlobeScale]         = useState(1)
+  const dragRef = useRef<{ x: number; y: number; rotation: [number, number, number] } | null>(null)
+  const pinchRef = useRef<{ distance: number; scale: number } | null>(null)
   const [hoveredCountry, setHoveredCountry] = useState<WineCountry | null>(null)
   const [hoveredRegion, setHoveredRegion]   = useState<WineRegion | null>(null)
   const [hoveredRegistered, setHoveredRegistered] = useState<RegisteredWineRegion | null>(null)
+
+  const rotateCoordinates = useMemo(() => geoRotation(rotation), [rotation])
+  const isVisible = useCallback((coordinates: [number, number]) => {
+    const [longitude, latitude] = rotateCoordinates(coordinates)
+    return Math.cos(latitude * Math.PI / 180) * Math.cos(longitude * Math.PI / 180) >= 0
+  }, [rotateCoordinates])
 
   const mappedCountries = useMemo(() => countries.map(country => {
     const existing = regions.filter(r => r.countryCode === country.code)
@@ -84,27 +93,52 @@ export default function WorldMap({ regions, countries, selectedRegionId, onSelec
       zoom: 6,
       center: [country.coordinates.lng, country.coordinates.lat] as [number, number],
     }
-    setCenter(cfg.center)
-    setZoom(cfg.zoom)
+    setRotation([-cfg.center[0], -cfg.center[1], 0])
+    setGlobeScale(Math.max(1, Math.min(2.1, cfg.zoom / 4)))
   }, [])
 
   const goBack = useCallback(() => {
     setLevel('world')
     setActiveCountry(null)
-    setZoom(1)
-    setCenter([10, 15])
+    setGlobeScale(1)
+    setRotation([-10, -15, 0])
     setHoveredCountry(null)
     setHoveredRegion(null)
     setHoveredRegistered(null)
   }, [])
 
-  const panMap = useCallback((lngDirection: number, latDirection: number) => {
-    const step = 24 / zoom
-    setCenter(([lng, lat]) => [
-      Math.max(-180, Math.min(180, lng + lngDirection * step)),
-      Math.max(-75, Math.min(75, lat + latDirection * step)),
-    ])
-  }, [zoom])
+  const zoomBy = useCallback((factor: number) => setGlobeScale(value => Math.max(0.8, Math.min(2.8, value * factor))), [])
+  const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (event.pointerType === 'mouse' && event.button !== 0) return
+    if ((event.target as Element).closest('.rsm-marker')) return
+    event.currentTarget.setPointerCapture(event.pointerId)
+    dragRef.current = { x: event.clientX, y: event.clientY, rotation }
+  }
+  const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (!dragRef.current) return
+    const bounds = event.currentTarget.getBoundingClientRect()
+    const dx = event.clientX - dragRef.current.x
+    const dy = event.clientY - dragRef.current.y
+    setRotation([dragRef.current.rotation[0] + dx * 180 / Math.max(bounds.width, 1), Math.max(-85, Math.min(85, dragRef.current.rotation[1] - dy * 180 / Math.max(bounds.height, 1))), 0])
+  }
+  const handleWheel = (event: React.WheelEvent<HTMLDivElement>) => {
+    event.preventDefault()
+    zoomBy(event.deltaY < 0 ? 1.08 : 0.92)
+  }
+  const handleTouchStart = (event: React.TouchEvent<HTMLDivElement>) => {
+    if (event.touches.length === 2) {
+      const [a, b] = Array.from(event.touches)
+      pinchRef.current = { distance: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY), scale: globeScale }
+      dragRef.current = null
+    }
+  }
+  const handleTouchMove = (event: React.TouchEvent<HTMLDivElement>) => {
+    if (event.touches.length !== 2 || !pinchRef.current) return
+    event.preventDefault()
+    const [a, b] = Array.from(event.touches)
+    const distance = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY)
+    setGlobeScale(Math.max(0.8, Math.min(2.8, pinchRef.current.scale * distance / pinchRef.current.distance)))
+  }
 
   // Decide what to show in the HTML tooltip bar
   const tooltipCountry = hoveredCountry
@@ -160,22 +194,9 @@ export default function WorldMap({ regions, countries, selectedRegionId, onSelec
         </div>
       )}
 
-      <ComposableMap
-        projection="geoNaturalEarth1"
-        projectionConfig={{ scale: 160, center: [0, 0] }}
-        style={{ width: '100%', height: '100%', touchAction: 'pan-y' }}
-      >
-        <ZoomableGroup
-          zoom={zoom}
-          center={center}
-          minZoom={1}
-          maxZoom={20}
-          filterZoomEvent={event => (event as unknown as Event).type === 'mousedown'}
-          onMoveEnd={({ zoom: z, coordinates }: { zoom: number; coordinates: [number, number] }) => {
-            setZoom(z)
-            setCenter(coordinates as [number, number])
-          }}
-        >
+      <div className={styles.globeViewport} onPointerDown={handlePointerDown} onPointerMove={handlePointerMove} onPointerUp={() => { dragRef.current = null }} onPointerCancel={() => { dragRef.current = null }} onWheel={handleWheel} onTouchStart={handleTouchStart} onTouchMove={handleTouchMove} onTouchEnd={event => { if (event.touches.length < 2) pinchRef.current = null }}>
+      <ComposableMap projection="geoOrthographic" projectionConfig={{ scale: 190 * globeScale, rotate: rotation }} style={{ width: '100%', height: '100%', touchAction: 'none' }}>
+          <circle cx="50%" cy="50%" r={190 * globeScale} fill="var(--bg-page)" />
           <Geographies geography={GEO_URL}>
             {({ geographies }: { geographies: any[] }) =>
               geographies.map((geo: any) => (
@@ -196,7 +217,7 @@ export default function WorldMap({ regions, countries, selectedRegionId, onSelec
           </Geographies>
 
           {/* WORLD: country pins */}
-          {level === 'world' && mappedCountries.map(c => {
+          {level === 'world' && mappedCountries.filter(c => isVisible([c.coordinates.lng, c.coordinates.lat])).map(c => {
             const h = hoveredCountry?.code === c.code
             const r = worldPinR
             return (
@@ -207,7 +228,7 @@ export default function WorldMap({ regions, countries, selectedRegionId, onSelec
                 onMouseEnter={() => setHoveredCountry(c)}
                 onMouseLeave={() => setHoveredCountry(null)}
               >
-                <g transform={`scale(${1 / zoom})`} style={{ cursor: 'pointer' }}>
+                <g style={{ cursor: 'pointer' }}>
                   {/* outer glow ring */}
                   <circle r={r * 2.4} fill="transparent" stroke={c.color} strokeWidth={0.8} opacity={h ? 0.4 : 0.18} />
                   {/* main dot */}
@@ -253,9 +274,9 @@ export default function WorldMap({ regions, countries, selectedRegionId, onSelec
           })}
 
           {/* COUNTRY: region pins */}
-          {level === 'country' && registeredMapRegions.map(region => (
+          {level === 'country' && registeredMapRegions.filter(region => isVisible([region.coordinates!.lng, region.coordinates!.lat])).map(region => (
             <Marker key={region.id} coordinates={[region.coordinates!.lng, region.coordinates!.lat]}>
-              <g transform={`scale(${1 / zoom})`} role="link" tabIndex={0} aria-label={`${region.name} — official wine region`} style={{ cursor: 'pointer' }}
+              <g role="link" tabIndex={0} aria-label={`${region.name} — official wine region`} style={{ cursor: 'pointer' }}
                 onClick={() => router.push(`/regions/${region.id}` as Route)}
                 onMouseEnter={() => { setHoveredCountry(null); setHoveredRegion(null); setHoveredRegistered(region) }}
                 onMouseLeave={() => setHoveredRegistered(null)}
@@ -267,7 +288,7 @@ export default function WorldMap({ regions, countries, selectedRegionId, onSelec
               </g>
             </Marker>
           ))}
-          {level === 'country' && countryRegions.map(reg => {
+          {level === 'country' && countryRegions.filter(reg => isVisible([reg.coordinates.lng, reg.coordinates.lat])).map(reg => {
             const h   = hoveredRegion?.id === reg.id
             const sel = selectedRegionId === reg.id
             const pr  = regionPinR(sel)
@@ -279,7 +300,7 @@ export default function WorldMap({ regions, countries, selectedRegionId, onSelec
                 onMouseEnter={() => setHoveredRegion(reg)}
                 onMouseLeave={() => setHoveredRegion(null)}
               >
-                <g transform={`scale(${1 / zoom})`} style={{ cursor: 'pointer' }}>
+                <g style={{ cursor: 'pointer' }}>
                   {/* pulse ring */}
                   <circle r={pr * (sel ? 3 : 2.2)} fill="transparent" stroke={reg.color} strokeWidth={sel ? 1.2 : 0.7} opacity={sel ? 0.45 : h ? 0.3 : 0.2} />
                   {/* dot */}
@@ -315,8 +336,8 @@ export default function WorldMap({ regions, countries, selectedRegionId, onSelec
               </Marker>
             )
           })}
-        </ZoomableGroup>
       </ComposableMap>
+      </div>
 
       {/* ── FOOTER ── */}
       <div className={styles.footer}>
@@ -327,19 +348,7 @@ export default function WorldMap({ regions, countries, selectedRegionId, onSelec
         </>}
       </div>
 
-      {/* ── MAP CONTROLS ── */}
-      <div className={styles.mapControls}>
-        <div className={styles.panControls}>
-          <button className={`${styles.mapBtn} ${styles.panUp}`} onClick={() => panMap(0, 1)} aria-label="Pan map north">&uarr;</button>
-          <button className={`${styles.mapBtn} ${styles.panLeft}`} onClick={() => panMap(-1, 0)} aria-label="Pan map west">&larr;</button>
-          <button className={`${styles.mapBtn} ${styles.panRight}`} onClick={() => panMap(1, 0)} aria-label="Pan map east">&rarr;</button>
-          <button className={`${styles.mapBtn} ${styles.panDown}`} onClick={() => panMap(0, -1)} aria-label="Pan map south">&darr;</button>
-        </div>
-        <div className={styles.zoomControls}>
-          <button className={styles.mapBtn} onClick={() => setZoom((z: number) => Math.min(z * 1.6, 20))} aria-label="Zoom in">+</button>
-          <button className={styles.mapBtn} onClick={() => setZoom((z: number) => Math.max(z / 1.6, 1))} aria-label="Zoom out">&minus;</button>
-        </div>
-      </div>
+      <div className={styles.globeHint}>Drag to rotate <span aria-hidden="true">·</span> Scroll or pinch to zoom</div>
     </div>
   )
 }
